@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="El Niño Guardian: an interactive climate-risk awareness and water-security prototype.">
+<title>El Niño Guardian | Climate & Water Security</title>
+<style>
+:root{--navy:#10243a;--blue:#1677a8;--cyan:#39c6c8;--mint:#dff7f2;--paper:#f4f8fb;--ink:#203347;--muted:#617487;--line:#dce7ee;--amber:#f2b84b;--red:#df6b61;--green:#299b78}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:rgba(16,36,58,.96);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff20}
+.nav{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),#7be0b6);display:grid;place-items:center;color:#10243a;font-size:19px}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:#d8e6ef;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:13px;font-weight:650}nav a:hover,nav a.active{background:#ffffff18;color:#fff}
+main{max-width:1160px;margin:auto;padding:0 22px}.hero{margin:30px 0 24px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 80% 15%,#2f9ca7 0,transparent 32%),linear-gradient(120deg,#10243a,#174f70 65%,#1677a8);color:white;padding:56px 48px;position:relative;min-height:350px}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff25;border-radius:50%;right:7%;top:30px;box-shadow:0 0 0 32px #ffffff08,0 0 0 65px #ffffff06}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;color:#8de5d2}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;max-width:660px;margin:12px 0}.hero p{color:#d9eaf2;max-width:620px;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;position:relative;z-index:1}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.btn.primary{background:#70e0c3;color:#102b3d}.btn.ghost{border:1px solid #ffffff65;color:white;background:#ffffff0b}.notice{border:1px solid #f1d89c;background:#fff8e7;color:#71531b;padding:13px 16px;border-radius:13px;font-size:13px;margin:18px 0 28px}
+.section{padding:28px 0 38px;scroll-margin-top:88px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.kicker{color:var(--blue);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:850}.section h2{font-size:clamp(25px,3vw,34px);margin:4px 0;color:var(--navy);line-height:1.2}.sub{color:var(--muted);margin:0;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 25px #173b5510}.card h3{margin:8px 0 7px;color:var(--navy);font-size:18px}.card p{color:var(--muted);margin:0;font-size:14px}.icon{width:42px;height:42px;border-radius:13px;background:#e4f6f4;display:grid;place-items:center;font-size:21px}.metric{font-size:28px;font-weight:850;color:var(--navy);margin:5px 0}.tag{display:inline-block;border-radius:30px;background:#e8f4f8;color:#176386;padding:4px 9px;font-size:11px;font-weight:800}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.select, input[type=range]{accent-color:var(--blue)}select{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.dashboard{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.scenario{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.scenario:last-child{border:0}.scenario strong{color:var(--navy)}.risk{font-size:12px;font-weight:850;border-radius:20px;padding:5px 10px}.risk.moderate{background:#fff2d6;color:#805900}.risk.high{background:#ffe4df;color:#a33e35}.risk.low{background:#dff5ec;color:#176d52}
+.bar-wrap{height:9px;background:#edf2f5;border-radius:10px;overflow:hidden;margin-top:8px}.bar{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--blue));width:50%;transition:width .3s}
+.statline{display:flex;justify-content:space-between;font-size:13px;margin-top:15px}.slider-box{margin:20px 0}.slider-box input{width:100%}.yield{font-size:38px;font-weight:900;color:var(--blue);line-height:1.1}.small{font-size:12px;color:var(--muted)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.step{background:#f2f8fa;border:1px solid var(--line);border-radius:13px;padding:14px 10px;text-align:center;font-size:12px;font-weight:750;color:#24465d}.step b{display:block;font-size:21px;margin-bottom:6px}
+.alert{border-left:4px solid var(--amber);background:#fffaf0;padding:15px 17px;border-radius:0 12px 12px 0;margin:12px 0}.alert strong{color:#75520e}.alert p{margin:4px 0 0;color:#695d42;font-size:13px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.person strong{display:block;color:var(--navy)}.person span{font-size:12px;color:var(--muted)}
+footer{margin-top:30px;background:var(--navy);color:#d8e6ef;padding:30px 22px;text-align:center;font-size:13px}footer strong{color:#fff}
+.hidden{display:none}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.hero{padding:38px 25px}.grid,.grid.two,.dashboard{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){main{padding:0 14px}.hero{margin-top:17px}.team{grid-template-columns:1fr 1fr}.hero h1{font-size:35px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="brand-mark">☼</span> EL NIÑO GUARDIAN</div>
+  <nav aria-label="Main navigation">
+    <a href="#overview" class="active">Overview</a><a href="#climate">Climate</a><a href="#water">Water</a><a href="#alerts">Alerts</a><a href="#about">About</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero" id="overview">
+  <div class="eyebrow">SDG 13 · Climate Action</div>
+  <h1>Understand climate risk. Prepare for tomorrow.</h1>
+  <p>An interactive prototype combining El Niño-related climate-risk awareness with a solar-powered atmospheric water-harvesting concept.</p>
+  <div class="hero-actions"><a class="btn primary" href="#climate">Explore climate dashboard</a><a class="btn ghost" href="#water">Try water simulation</a></div>
+</section>
+<div class="notice"><strong>Prototype notice:</strong> This website uses illustrative sample scenarios and a simplified yield estimate. It is not connected to live weather feeds, field sensors or a physical water generator. Do not use it for real-world emergency decisions.</div>
+
+<section class="section" id="climate">
+  <div class="section-head"><div><div class="kicker">Module 01 · Climate awareness</div><h2>Climate risk dashboard</h2><p class="sub">Explore sample indicators for different locations. The values below are demonstration inputs, not current observations or forecasts.</p></div>
+  <div class="controls"><label for="locationSelect"><strong>Sample location</strong></label><select id="locationSelect"><option value="coimbatore">Coimbatore, Tamil Nadu</option><option value="chennai">Chennai, Tamil Nadu</option><option value="madurai">Madurai, Tamil Nadu</option></select></div></div>
+  <div class="dashboard">
+    <div class="card">
+      <span class="tag">ILLUSTRATIVE SCENARIO</span><h3 id="placeName">Coimbatore, Tamil Nadu</h3>
+      <div class="grid two" style="margin-top:14px">
+        <div><div class="small">Sample temperature</div><div class="metric"><span id="temp">36</span>°C</div></div>
+        <div><div class="small">Sample humidity</div><div class="metric"><span id="humid">42</span>%</div></div>
+        <div><div class="small">Sample rainfall indicator</div><div class="metric"><span id="rain">Low</span></div></div>
+        <div><div class="small">Scenario label</div><div class="metric" style="font-size:20px" id="scenario">Hot & dry</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Risk interpretation</h3><p>Example risk levels based on the selected sample scenario.</p>
+      <div class="statline"><strong>Heat indicator</strong><span id="heatLevel" class="risk high">High</span></div><div class="bar-wrap"><div id="heatBar" class="bar" style="width:82%"></div></div>
+      <div class="statline"><strong>Dryness indicator</strong><span id="dryLevel" class="risk moderate">Moderate</span></div><div class="bar-wrap"><div id="dryBar" class="bar" style="width:62%"></div></div>
+      <div class="statline"><strong>Heavy-rain indicator</strong><span id="rainLevel" class="risk low">Low</span></div><div class="bar-wrap"><div id="rainBar" class="bar" style="width:20%"></div></div>
+    </div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><div class="icon">🌡️</div><h3>Heat preparedness</h3><p>Plan outdoor work for cooler hours, take breaks and follow local health advisories.</p></div>
+    <div class="card"><div class="icon">💧</div><h3>Water awareness</h3><p>Store water safely, avoid wastage and follow local water-supply guidance.</p></div>
+    <div class="card"><div class="icon">🌧️</div><h3>Rain readiness</h3><p>Keep drainage paths clear and monitor official local weather warnings.</p></div>
+  </div>
+</section>
+
+<section class="section" id="water">
+  <div class="section-head"><div><div class="kicker">Module 02 · Water security concept</div><h2>Atmospheric water generator simulator</h2><p class="sub">Adjust the humidity input to see an illustrative water-yield estimate change.</p></div></div>
+  <div class="grid two">
+    <div class="card">
+      <span class="tag">INTERACTIVE SIMULATION</span><h3>Humidity control</h3>
+      <div class="slider-box"><div class="statline"><label for="humiditySlider"><strong>Relative humidity input</strong></label><strong><span id="humidityValue">60</span>%</strong></div><input id="humiditySlider" type="range" min="20" max="95" value="60" step="1"><div class="statline small"><span>20% · Lower humidity</span><span>95% · Higher humidity</span></div></div>
+      <div class="small">Illustrative output estimate</div><div class="yield"><span id="yieldValue">1.8</span> L/day</div><p class="small">Demonstration-only calculation. Actual output depends on humidity, temperature, airflow, cooling capacity, energy use and device design.</p>
+    </div>
+    <div class="card">
+      <h3>Conceptual process</h3><p>Humid air can release liquid water when cooled below its dew point. Collected water needs appropriate treatment and quality testing before any intended use.</p>
+      <div class="flow">
+        <div class="step"><b>☀️</b>Solar power</div><div class="step"><b>🌬️</b>Air intake</div><div class="step"><b>❄️</b>Condensation</div><div class="step"><b>🫙</b>Collection</div><div class="step"><b>🧪</b>Treatment & testing</div>
+      </div>
+    </div>
+  </div>
+  <div class="notice"><strong>Water safety:</strong> This concept does not establish that collected water is safe to drink. Filtration, disinfection and suitable water-quality testing are essential; this prototype does not perform or verify them.</div>
+</section>
+
+<section class="section" id="alerts">
+  <div class="section-head"><div><div class="kicker">Module 03 · Preparedness</div><h2>Alerts & practical actions</h2><p class="sub">General awareness prompts for learning and discussion. Follow official local authorities for real alerts.</p></div></div>
+  <div class="grid two">
+    <div class="card"><div class="icon">☀️</div><h3>When heat risk is elevated</h3><div class="alert"><strong>Stay informed</strong><p>Check official weather and health advisories for your area.</p></div><div class="alert"><strong>Plan ahead</strong><p>Reduce strenuous outdoor activity during the hottest part of the day where possible.</p></div><div class="alert"><strong>Support others</strong><p>Check that children, older adults and outdoor workers can access shade and drinking water.</p></div></div>
+    <div class="card"><div class="icon">🌦️</div><h3>When rainfall conditions may change</h3><div class="alert"><strong>Prepare locally</strong><p>Pay attention to official heavy-rain, flood or drought guidance.</p></div><div class="alert"><strong>Protect resources</strong><p>Use water carefully and keep stored water covered and clean.</p></div><div class="alert"><strong>Use trusted sources</strong><p>Consult official agencies such as IMD and relevant local authorities.</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><div><div class="kicker">Project information</div><h2>About El Niño Guardian</h2><p class="sub">A combined climate monitoring awareness and water-security concept prepared by Team Change Makers.</p></div></div>
+  <div class="grid two">
+    <div class="card"><h3>Problem & proposed solution</h3><p>El Niño warms parts of the tropical Pacific and can shift weather patterns. Some regions may face heat and drought while others may experience heavy rainfall. The proposed prototype brings sample climate indicators, preparedness guidance and a solar-powered atmospheric water-harvesting concept into one interface.</p></div>
+    <div class="card"><h3>Objectives</h3><p>1. Demonstrate understandable risk levels from selected climate indicators.<br>2. Explain atmospheric water collection from solar power to treated storage.<br>3. Let users explore preparedness actions and how humidity affects illustrative yield.</p></div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><span class="tag">SDG 13</span><h3>Climate Action</h3><p>Climate resilience and awareness, aligned with targets 13.1 and 13.3.</p></div>
+    <div class="card"><span class="tag">SDG 6</span><h3>Clean Water</h3><p>Promotes water-security awareness and responsible water practices.</p></div>
+    <div class="card"><span class="tag">SDG 7</span><h3>Clean Energy</h3><p>Introduces a solar-powered concept for atmospheric water harvesting.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Methodology</h3><div class="flow"><div class="step"><b>01</b>Identify problem</div><div class="step"><b>02</b>Research</div><div class="step"><b>03</b>Ideate & design</div><div class="step"><b>04</b>Build prototype</div><div class="step"><b>05</b>Test & improve</div></div><p style="margin-top:16px">Tools in the presentation: PowerPoint and an interactive HTML/CSS/JavaScript prototype. Future options include Android Studio, weather APIs and sensor hardware.</p></div>
+  <h3 style="margin:28px 0 12px;color:var(--navy)">Team · Change Makers</h3>
+  <div class="team">
+    <div class="person"><strong>Yaseen S</strong><span>Mechanical Engineering</span></div>
+    <div class="person"><strong>Nandhi Kiran R</strong><span>Computer Science & Engineering</span></div>
+    <div class="person"><strong>Shalini R</strong><span>Biomedical Engineering</span></div>
+    <div class="person"><strong>Kayalvizhi R A</strong><span>Biotechnology</span></div>
+  </div>
+  <div class="notice" style="margin-top:20px"><strong>Current prototype status:</strong> Navigation, sample location scenarios, risk bars and the humidity slider are software demonstrations. No live forecast feed, physical sensors, solar panel or water-harvesting unit has been tested. Next steps include verified forecast data, sensor calibration, a hardware model and water-quality testing.</div>
+</section>
+</main>
+<footer><strong>EL NIÑO GUARDIAN</strong><br>Climate awareness · Water security · Sustainable solutions<br><span>Team Change Makers · SDG 13 Climate Action</span></footer>
+<script>
+const scenarios={
+ coimbatore:{name:"Coimbatore, Tamil Nadu",temp:36,humidity:42,rain:"Low",label:"Hot & dry",heat:82,dry:68,heavy:18,heatText:"High",dryText:"Moderate",rainText:"Low"},
+ chennai:{name:"Chennai, Tamil Nadu",temp:34,humidity:68,rain:"Variable",label:"Warm & humid",heat:68,dry:35,heavy:42,heatText:"Moderate",dryText:"Low",rainText:"Moderate"},
+ madurai:{name:"Madurai, Tamil Nadu",temp:38,humidity:38,rain:"Low",label:"Hot & dry",heat:90,dry:76,heavy:12,heatText:"High",dryText:"High",rainText:"Low"}
+};
+const $=id=>document.getElementById(id);
+function setRisk(id,textId,value,label){$(id).style.width=value+"%";$(textId).textContent=label;$(textId).className="risk "+(label==="High"?"high":label==="Moderate"?"moderate":"low")}
+function updateScenario(){
+ const s=scenarios[$("locationSelect").value];$("placeName").textContent=s.name;$("temp").textContent=s.temp;$("humid").textContent=s.humidity;$("rain").textContent=s.rain;$("scenario").textContent=s.label;
+ setRisk("heatBar","heatLevel",s.heat,s.heatText);setRisk("dryBar","dryLevel",s.dry,s.dryText);setRisk("rainBar","rainLevel",s.heavy,s.rainText);
+}
+$("locationSelect").addEventListener("change",updateScenario);
+function updateYield(){const h=Number($("humiditySlider").value);$("humidityValue").textContent=h;$("yieldValue").textContent=(h*0.045-0.9).toFixed(1)}
+$("humiditySlider").addEventListener("input",updateYield);
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+updateScenario();updateYield();
+</script>
+</body></html>
